@@ -2,8 +2,26 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marca</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .btn-ir,
+    .btn-volver {
+      margin-top: 10px;
+      display: inline-block;
+    }
+    .btn-volver {
+      background: #374151;
+      margin-bottom: 12px;
+    }
+    .btn-volver:hover {
+      background: #1f2937;
+    }
+    .oculto {
+      display: none;
+    }
+  </style>
 </head>
 <body>
 
@@ -11,32 +29,63 @@
   <header class="bar">
     <strong>Marca</strong>
     <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#inicio" data-ir="inicio">Inicio</a>
+      <a href="#horario" data-ir="horario">Servicios</a>
+      <a href="#registro" data-ir="registro">Contacto</a>
       <span>Cliente | Admin</span>
     </nav>
   </header>
 
   <!-- PANTALLA 1: INICIO -->
-  <main id="inicio" class="grid-2">
+  <main id="inicio" data-pantalla="inicio" class="grid-2">
     <section>
       <h2>Cliente</h2>
-      <div class="card"><h3>Horario disponible</h3><div class="box">Calendario</div></div>
-      <div class="card"><h3>Mejor atención</h3><div class="box">Imagen</div></div>
-      <div class="card"><h3>Facilidad de registro</h3><div class="box">Imagen</div></div>
-      <div class="card"><h3>Seguimiento</h3><div class="box">Imagen</div></div>
+
+      <div class="card">
+        <h3>Horario disponible</h3>
+        <div class="box">Calendario</div>
+        <button type="button" class="btn-ir" data-ir="horario">Ver horarios</button>
+      </div>
+
+      <div class="card">
+        <h3>Mejor atención</h3>
+        <div class="box">Imagen</div>
+        <button type="button" class="btn-ir" data-ir="atencion">Ver atención</button>
+      </div>
+
+      <div class="card">
+        <h3>Facilidad de registro</h3>
+        <div class="box">Imagen</div>
+        <button type="button" class="btn-ir" data-ir="registro">Ir a registro</button>
+      </div>
+
+      <div class="card">
+        <h3>Seguimiento</h3>
+        <div class="box">Imagen</div>
+        <button type="button" class="btn-ir" data-ir="seguimiento">Ver seguimiento</button>
+      </div>
     </section>
 
     <section>
       <h2>Administrador</h2>
-      <div class="card"><h3>Organizar solicitud</h3><div class="box">Imagen</div></div>
-      <div class="card"><h3>Reprogramar</h3><div class="box">Imagen</div></div>
+
+      <div class="card">
+        <h3>Organizar solicitud</h3>
+        <div class="box">Imagen</div>
+        <button type="button" class="btn-ir" data-ir="solicitudes">Ver solicitudes</button>
+      </div>
+
+      <div class="card">
+        <h3>Reprogramar</h3>
+        <div class="box">Imagen</div>
+        <button type="button" class="btn-ir" data-ir="reprogramar">Ver reprogramaciones</button>
+      </div>
     </section>
   </main>
 
   <!-- PANTALLA 2: HORARIO DISPONIBLE -->
-  <section class="vista">
+  <section id="horario" data-pantalla="horario" class="vista oculto">
+    <button type="button" class="btn-volver" data-ir="inicio">&larr; Volver a Inicio</button>
     <h2>Horario Disponible</h2>
     <ul>
       <li>Lunes 8 a. m.</li>
@@ -46,7 +95,8 @@
   </section>
 
   <!-- PANTALLA 3: MEJOR ATENCIÓN -->
-  <section class="vista">
+  <section id="atencion" data-pantalla="atencion" class="vista oculto">
+    <button type="button" class="btn-volver" data-ir="inicio">&larr; Volver a Inicio</button>
     <h2>La atención que te mereces</h2>
     <div class="fila">
       <div class="card"><h3>Consultas</h3><div class="box">Imagen</div></div>
@@ -56,18 +106,20 @@
   </section>
 
   <!-- PANTALLA 4: REGISTRO RÁPIDO -->
-  <section class="vista">
+  <section id="registro" data-pantalla="registro" class="vista oculto">
+    <button type="button" class="btn-volver" data-ir="inicio">&larr; Volver a Inicio</button>
     <h2>Registro Rápido</h2>
     <form class="fila">
-      <input type="text" placeholder="Nombre">
-      <input type="text" placeholder="DNI">
-      <input type="tel" placeholder="Celular">
+      <input type="text" placeholder="Nombre" required>
+      <input type="text" placeholder="DNI" required>
+      <input type="tel" placeholder="Celular" required>
       <button type="submit">Enviar</button>
     </form>
   </section>
 
   <!-- PANTALLA 5: SEGUIMIENTO -->
-  <section class="vista">
+  <section id="seguimiento" data-pantalla="seguimiento" class="vista oculto">
+    <button type="button" class="btn-volver" data-ir="inicio">&larr; Volver a Inicio</button>
     <h2>Seguimiento</h2>
     <div class="fila">
       <span>Inicio</span> &rarr; <span>En Proceso</span> &rarr; <span>Evaluación</span> &rarr; <span>Listo</span>
@@ -75,14 +127,16 @@
   </section>
 
   <!-- PANTALLA 6: VER SOLICITUDES (ADMIN) -->
-  <section class="vista">
+  <section id="solicitudes" data-pantalla="solicitudes" class="vista oculto">
+    <button type="button" class="btn-volver" data-ir="inicio">&larr; Volver a Inicio</button>
     <h2>Ver solicitudes</h2>
     <p>Sebastian Vera | DNI: xxxxx | Solicitud: En evaluación</p>
     <p>Antonio Vargas | DNI: xxxxx | Solicitud: Listo</p>
   </section>
 
   <!-- PANTALLA 7: REPROGRAMAR (ADMIN) -->
-  <section class="vista">
+  <section id="reprogramar" data-pantalla="reprogramar" class="vista oculto">
+    <button type="button" class="btn-volver" data-ir="inicio">&larr; Volver a Inicio</button>
     <h2>Reprogramar</h2>
     <p>Gian solicita reprogramación</p>
     <p>Estela canceló su cita</p>
@@ -91,8 +145,31 @@
   <!-- FOOTER -->
   <footer class="bar">
     <strong>Marca</strong>
-    <span>Lun-Dom 8am-10pm | Miraflores ©2026</span>
+    <span>Lun-Dom 8am-10pm | Miraflores &copy;2026</span>
   </footer>
+
+  <script>
+    const pantallas = document.querySelectorAll("[data-pantalla]");
+    const botones = document.querySelectorAll("[data-ir]");
+
+    function mostrarPantalla(nombre) {
+      pantallas.forEach((sec) => {
+        if (sec.dataset.pantalla === nombre) {
+          sec.classList.remove("oculto");
+        } else {
+          sec.classList.add("oculto");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    botones.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        mostrarPantalla(btn.dataset.ir);
+      });
+    });
+  </script>
 
 </body>
 </html>
